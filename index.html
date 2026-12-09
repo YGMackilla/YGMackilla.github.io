@@ -267,6 +267,11 @@ footer { text-align: center; color: var(--soft); font-size: .82rem; }
       <div class="links" id="links"></div>
     </section>
 
+    <section aria-labelledby="hack">
+      <h2 id="hack">Vibe Code Hackathons &middot; Builder Network</h2>
+      <div class="grid" id="hackathons"></div>
+    </section>
+
     <section aria-labelledby="exp">
       <h2 id="exp">Featured work</h2>
       <div class="grid" id="projects"></div>
@@ -297,9 +302,6 @@ var PROJECTS = [
   { images: ["img/hexvr-1.webp", "img/hexvr-2.webp"], alt: "Hexcat Hollow VRChat world", name: "Hexcat Hollow VRChat", color: "lime", status: "VRChat world",
     blurb: "The kitty-wizard arena battler as a VRChat world. Jump in with friends and cast spells.",
     url: "https://vrchat.com/home/world/wrld_937a15b3-6b8e-4128-ae43-d50c1ad9bd01", cta: "Open in VRChat", icon: "wand" },
-  { images: ["img/zombie-1.webp", "img/zombie-2.webp"], alt: "Zombie DJ School", name: "Vibe Code Mini Challenge: Zombie DJ School", color: "cyan", status: "Contest entry",
-    blurb: "A cute DJ tutorial app taught by kawaii cutout zombies. Built for the Builder Network challenge, Teach Me Something Scary.",
-    url: "https://ygmackilla.github.io/zombie-dj-school/", cta: "Try it", icon: "disc" },
   { images: ["img/crew-logo.webp"], single: "white", alt: "Electric Crew", name: "Electric Crew LGBTQ", color: "blue", status: "Live",
     blurb: "Home of the 18+ LGBTQIA+ and allies VR community on VRChat and Meta Horizon Worlds, with a DJ set-slot booking system.",
     url: "https://ygmackilla.github.io/electric-crew-website/", cta: "Visit site", icon: "spark" },
@@ -325,6 +327,17 @@ var PROJECTS = [
     blurb: "A luxury robotics factory turned rave venue. Six glowing robot statues, audio-reactive cables and a liquid-chrome sculpture. PC and Quest.",
     url: "", cta: "Search it in VRChat", icon: "bolt" }
 ];
+var HACKATHONS = [
+  { images: ["img/zombie-1.webp", "img/zombie-2.webp"], alt: "Zombie DJ School", name: "Zombie DJ School", color: "cyan", status: "Challenge #1 \u00b7 Teach Me Something Scary",
+    blurb: "A cute DJ tutorial app taught by kawaii cutout zombies. Built for the Builder Network challenge, Teach Me Something Scary.",
+    url: "https://ygmackilla.github.io/zombie-dj-school/", cta: "Try it", icon: "disc" },
+  { images: ["img/lastslice-1.webp"], alt: "The Last Slice", name: "The Last Slice", color: "green", status: "November \u00b7 Thankful for This Food",
+    blurb: "A 3D browser game where you survive a chaotic family Thanksgiving. The golden pumpkin pie, the fighting relatives and Grandma's inheritance are the stars. Funny, a little satirical, and made for anyone who loves a good non-serious comedy.",
+    url: "last-slice/", cta: "Play it", icon: "spark" },
+  { images: ["img/wonderland-1.webp"], alt: "Winner Wonderland: The Giving Tree", name: "Winner Wonderland: The Giving Tree", color: "lime", status: "December \u00b7 Winner Wonderland",
+    blurb: "A wholesome snowy village built around giving. Tap the sparkles to do kind things, collect ribbons, open presents and wrap gifts for friends.",
+    url: "winner-wonderland/", cta: "Play it", icon: "spark" }
+];
 var LINKS = [
   { primary: true, logo: "img/ygfab-logo.webp", label: "Instagram", sub: "@YGFabrications", url: "https://instagram.com/ygfabrications", color: "green" },
   { primary: true, label: "Instagram", sub: "@YGMackillaVR", url: "https://instagram.com/ygmackillavr", color: "cyan" },
@@ -338,7 +351,7 @@ var ICONS = {};
 document.getElementById("cta").href = STORE_URL;
 function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
 var AR = '<svg class="ar" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
-document.getElementById("projects").innerHTML = PROJECTS.map(function(p){
+function cardHTML(p){
   var shots = p.images ? '<div class="shots' + (p.images.length === 1 ? ' one' : '') + '">' + p.images.map(function(src, i){ return '<img src="' + esc(src) + '" alt="' + esc(p.alt + ' screenshot ' + (i + 1)) + '" loading="lazy" width="800" height="600">'; }).join("") + '</div>' : '';
   var inner = shots + '<div class="body"><h3>' + esc(p.name) + '</h3><p>' + esc(p.blurb) + '</p>' +
     '<div class="meta"><span class="status">' + esc(p.status) + '</span><span class="go">' + esc(p.cta) + (p.url ? ' &rarr;' : '') + '</span></div></div>';
@@ -349,7 +362,9 @@ document.getElementById("projects").innerHTML = PROJECTS.map(function(p){
   return p.url
     ? '<a class="card holo" href="' + esc(p.url) + '" target="_blank" rel="noopener">' + inner + '</a>'
     : '<div class="card holo soon">' + inner + '</div>';
-}).join("");
+}
+document.getElementById("projects").innerHTML = PROJECTS.map(cardHTML).join("");
+document.getElementById("hackathons").innerHTML = HACKATHONS.map(cardHTML).join("");
 document.getElementById("links").innerHTML = LINKS.filter(function(l){ return l.url; }).map(function(l, i){
   var ic = l.logo ? '<img src="' + esc(l.logo) + '" alt="" width="34" height="34">' : esc(l.label.charAt(0));
   return '<a class="link holo' + (l.primary ? ' primary' : '') + '" href="' + esc(l.url) + '" target="_blank" rel="noopener"><span class="ic">' + ic + '</span><span class="t"><b>' + esc(l.label) + '</b><small>' + esc(l.sub) + '</small></span>' + AR + '</a>';

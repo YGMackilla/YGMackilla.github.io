@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Winner Wonderland: The Giving Tree</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#1b2a4a;font-family:'Fredoka',sans-serif;color:#fff;overflow:hidden;touch-action:manipulation}
+canvas{display:block;position:fixed;inset:0}
+.ui{position:fixed;z-index:5}
+#top{top:0;left:0;right:0;padding:10px 12px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
+.pill{background:#ffffffdd;color:#3a2a55;border-radius:20px;padding:8px 14px;font-weight:600;font-size:15px}
+#hint{top:52px;left:0;right:0;text-align:center;pointer-events:none}
+#hint span{display:inline-block;background:#0007;border-radius:16px;padding:8px 14px;font-size:15px;max-width:90%}
+#bar{bottom:0;left:0;right:0;padding:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+button{font-family:inherit;font-size:16px;font-weight:600;border:0;border-radius:18px;padding:12px 18px;background:#ff7a9c;color:#fff;box-shadow:0 4px 0 #c24d6c}
+button.alt{background:#5fb7a5;box-shadow:0 4px 0 #3b8576}
+button.dim{background:#8a8fa8;box-shadow:0 4px 0 #666a80}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #0004}
+#modal{inset:0;display:none;align-items:center;justify-content:center;background:#0009;padding:16px}
+.card{background:#fff8ec;color:#3a2a55;border-radius:26px;padding:22px;width:100%;max-width:380px;max-height:92vh;overflow:auto;text-align:center}
+.card h2{font-size:24px;margin-bottom:8px}.card p{font-size:16px;margin:8px 0;line-height:1.35}
+.big{font-size:84px;line-height:1.1;margin:6px 0}
+.tag{display:inline-block;border-radius:12px;padding:3px 12px;font-size:14px;color:#fff;font-weight:600}
+input,textarea,select{width:100%;font-family:inherit;font-size:16px;border:2px solid #e3c9a8;border-radius:14px;padding:10px;margin:6px 0;background:#fff;color:#3a2a55}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.sw{width:42px;height:42px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 2px #0003;padding:0}
+.sw.on{box-shadow:0 0 0 4px #ff7a9c}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
+.cell{background:#fff;border-radius:12px;padding:6px 0;font-size:30px;position:relative}
+.cell small{display:block;font-size:10px}.cell.no{opacity:.25;filter:grayscale(1)}.cell.sel{outline:3px solid #ff7a9c}
+</style></head><body>
+<div id="top" class="ui"><div class="pill" id="rib">🎀 Ribbons: 0</div><div class="pill" id="kind">💛 Kindness 0/6</div></div>
+<div id="hint" class="ui"><span id="hintt">Tap the glowing sparkles to do a kind thing!</span></div>
+<div id="bar" class="ui">
+<button id="bOpen">🎁 Open a Present</button>
+<button id="bBook" class="alt">📖 Collection</button>
+<button id="bWrap" class="alt">💌 Wrap a Gift</button>
+<button id="bRecv" class="dim">📬 I Got a Code</button>
+</div>
+<div id="modal" class="ui"><div class="card" id="card"></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const ITEMS=[
+['c','🧦','Cozy Socks','Warm toes, warm heart.'],['c','🍪','Gingerbread Cookie','Baked with extra love.'],['c','🧣','Knitted Scarf','Long enough for two.'],
+['c','🕯️','Little Candle','A tiny light for a dark night.'],['c','☕','Hot Cocoa','With the good marshmallows.'],['c','🧤','Snug Mittens','Hold hands. Stay warm.'],
+['r','🐻','Snuggle Bear','Gives hugs on demand.'],['r','🎶','Music Box','Plays a song that sounds like home.'],['r','🌟','Wish Star','Make a wish for someone else.'],['r','🐱','Sleepy Kitten','Purrs the whole way to dreamland.'],
+['l','🦌','Golden Reindeer','Rarest friend in the forest.'],['l','🌈','Pocket Rainbow','Brightens any bad day.'],['l','💝','Heart of Winter','Proof that you are loved.']];
+const RAR={c:{n:'Cozy',col:'#7aa6d6',w:62},r:{n:'Sparkly',col:'#b266d9',w:30},l:{n:'LEGENDARY',col:'#e8a400',w:8}};
+const PAPERS=['#e5484d','#3fa66b','#4a7bd8','#f0b429','#b266d9'];
+const save=JSON.parse(localStorage.getItem('ww')||'{"own":{},"rib":0}');
+function store(){try{localStorage.setItem('ww',JSON.stringify(save))}catch(e){}}
+let ribbons=0,kind=0;
+function upd(){$('rib').textContent='🎀 Ribbons: '+ribbons;$('kind').textContent='💛 Kindness '+kind+'/6'}
+function hint(t){$('hintt').textContent=t}
+function roll(){let r=Math.random()*100,k='c';if(r<8)k='l';else if(r<38)k='r';
+const p=ITEMS.filter(i=>i[0]==k);return ITEMS.indexOf(p[Math.floor(Math.random()*p.length)])}
+// ---- scene
+const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
+R.setSize(innerWidth,innerHeight);document.body.prepend(R.domElement);
+const S=new THREE.Scene();S.background=new THREE.Color(0x1b2a4a);S.fog=new THREE.Fog(0x1b2a4a,18,45);
+const C=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,100);
+S.add(new THREE.HemisphereLight(0xbcd0ff,0x445577,.9));
+const sun=new THREE.DirectionalLight(0xfff0d0,.6);sun.position.set(5,10,6);S.add(sun);
+const M=(c,e)=>new THREE.MeshStandardMaterial({color:c,flatShading:true,roughness:.8,emissive:e||0,emissiveIntensity:e?.8:0});
+function add(g,m,x,y,z,p){const o=new THREE.Mesh(g,m);o.position.set(x,y,z);(p||S).add(o);return o}
+add(new THREE.CylinderGeometry(14,14,.6,40),M(0xf4f8ff),0,-.3,0);
+// tree
+const tree=new THREE.Group();S.add(tree);
+add(new THREE.CylinderGeometry(.3,.4,1.2,8),M(0x7a4a2a),0,.6,0,tree);
+[[2,1.4,1.6],[1.6,1.2,2.8],[1.2,1.1,3.9]].forEach(([r,h,y],i)=>add(new THREE.ConeGeometry(r,h*1.6,8),M(i%2?0x2f8f5a:0x37a066),0,y,0,tree));
+const star=add(new THREE.OctahedronGeometry(.3),M(0xffd54a,0xffd54a),0,5,0,tree);
+const bulbs=[];for(let i=0;i<14;i++){const a=i*2.4,y=1.5+i*.22,r=2-i*.11;
+bulbs.push(add(new THREE.SphereGeometry(.09,8,8),M([0xff5577,0xffd54a,0x66ccff][i%3],[0xff5577,0xffd54a,0x66ccff][i%3]),Math.cos(a)*r,y,Math.sin(a)*r,tree))}
+const pres=[];
+[[2.4,.4,.5,0xe5484d],[-2.2,.5,1,0x4a7bd8],[1.2,.35,-2.4,0xf0b429],[-1.4,.4,-2,0x3fa66b]].forEach(([x,s,z,c])=>{
+const g=new THREE.Group();g.position.set(x,s/2,z);S.add(g);
+add(new THREE.BoxGeometry(s*1.6,s*1.2,s*1.6),M(c),0,0,0,g);add(new THREE.BoxGeometry(s*1.7,s*1.2+.02,.15),M(0xffffff),0,0,0,g);add(new THREE.BoxGeometry(.15,s*1.2+.02,s*1.7),M(0xffffff),0,0,0,g);pres.push(g)});
+// small houses
+[[-9,-5],[8,-7],[10,4]].forEach(([x,z],i)=>{const h=new THREE.Group();h.position.set(x,0,z);h.rotation.y=i;S.add(h);
+add(new THREE.BoxGeometry(3,2,3),M([0xf2c9a0,0xd7a0c8,0xa0cfe8][i]),0,1,0,h);add(new THREE.ConeGeometry(2.4,1.6,4),M(0xb84a4a),0,2.8,0,h).rotation.y=.78;
+add(new THREE.BoxGeometry(.6,.6,.1),M(0xffe08a,0xffe08a),0,1.2,1.52,h)});
+// snow
+const sp=[],sg=new THREE.BufferGeometry(),N=500,pos=new Float32Array(N*3);
+for(let i=0;i<N;i++){pos.set([Math.random()*40-20,Math.random()*15,Math.random()*40-20],i*3)}
+sg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+const snow=new THREE.Points(sg,new THREE.PointsMaterial({color:0xffffff,size:.14}));S.add(snow);
+// kind acts
+const acts=[];
+function spot(x,z,build,msg){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=Math.atan2(-x,-z);S.add(g);build(g);
+const sp=add(new THREE.SphereGeometry(.28,12,12),new THREE.MeshBasicMaterial({color:0xfff2a0,transparent:true,opacity:.9}),0,3,0,g);sp.userData.act=acts.length;
+const hit=add(new THREE.SphereGeometry(1.1,8,8),new THREE.MeshBasicMaterial({visible:false}),0,3,0,g);hit.userData.act=acts.length;
+acts.push({g,sp,hit,msg,done:false})}
+spot(6,3,g=>{add(new THREE.SphereGeometry(.9,12,10),M(0xffffff),0,.9,0,g);add(new THREE.SphereGeometry(.65,12,10),M(0xffffff),0,2,0,g);
+add(new THREE.ConeGeometry(.12,.5,6),M(0xff8a3d),0,2,.65,g).rotation.x=1.57;add(new THREE.TorusGeometry(.5,.12,6,12),M(0xe5484d),0,1.55,0,g).rotation.x=1.57},'You gave the snowman a warm scarf. He loves it! 🧣');
+spot(-6,3,g=>{add(new THREE.CylinderGeometry(.08,.08,2,6),M(0x7a4a2a),0,1,0,g);add(new THREE.BoxGeometry(1,.5,.8),M(0xc58a52),0,2.2,0,g);add(new THREE.ConeGeometry(.7,.5,4),M(0xb84a4a),0,2.65,0,g).rotation.y=.78},'You filled the bird feeder. Breakfast for the little ones! 🐦');
+spot(0,-7,g=>{add(new THREE.CylinderGeometry(.1,.12,3,6),M(0x333344),0,1.5,0,g);add(new THREE.BoxGeometry(.6,.7,.6),M(0xffd54a,0xffd54a),0,3.2,0,g);add(new THREE.ConeGeometry(.5,.4,4),M(0x333344),0,3.75,0,g)},'You lit the lantern so travelers can find their way home. 🏮');
+spot(-7,-3,g=>{add(new THREE.SphereGeometry(.7,10,8),M(0xf0a050),0,.5,0,g).scale.y=.7;add(new THREE.SphereGeometry(.4,10,8),M(0xf0a050),0,.9,.6,g);
+add(new THREE.ConeGeometry(.12,.25,4),M(0xf0a050),-.2,1.25,.6,g);add(new THREE.ConeGeometry(.12,.25,4),M(0xf0a050),.2,1.25,.6,g);add(new THREE.BoxGeometry(1.3,.1,1),M(0x4a7bd8),0,.85,-.1,g)},'You tucked a blanket around a sleepy kitty. Purrrr. 🐱');
+spot(8,-2,g=>{add(new THREE.CylinderGeometry(.08,.08,1.4,6),M(0x7a4a2a),0,.7,0,g);add(new THREE.BoxGeometry(.9,.6,.6),M(0x3fa66b),0,1.6,0,g);add(new THREE.BoxGeometry(.5,.05,.4),M(0xffffff),0,1.92,0,g)},'You left a kind note in a neighbor’s mailbox. 💌');
+spot(3,8,g=>{add(new THREE.BoxGeometry(2,.15,.7),M(0xa06a3a),0,.7,0,g);add(new THREE.BoxGeometry(.15,.7,.6),M(0x7a4a2a),-.8,.35,0,g);add(new THREE.BoxGeometry(.15,.7,.6),M(0x7a4a2a),.8,.35,0,g);
+add(new THREE.CylinderGeometry(.14,.12,.25,8),M(0xffffff),.4,.9,0,g)},'You shared hot cocoa with someone who needed a friend. ☕');
+// camera + input
+let ang=.6,tgtAng=.6,drag=false,moved=0,lx=0,auto=true;
+function cam(){C.position.set(Math.sin(ang)*13,6.5,Math.cos(ang)*13);C.lookAt(0,2,0)}
+const cv=R.domElement;
+cv.addEventListener('pointerdown',e=>{drag=true;moved=0;lx=e.clientX;auto=false});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const d=e.clientX-lx;lx=e.clientX;moved+=Math.abs(d);ang-=d*.008});
+cv.addEventListener('pointerup',e=>{drag=false;if(moved<8)tap(e)});
+const ray=new THREE.Raycaster();
+function tap(e){ray.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1),C);
+const hs=ray.intersectObjects(acts.filter(a=>!a.done).map(a=>a.hit));
+if(hs.length){const a=acts[hs[0].object.userData.act];a.done=true;a.sp.visible=false;kind++;ribbons++;
+if(kind==6){ribbons+=2;hint('All 6 kind acts done! Bonus: +2 ribbons. Open your presents! 🎁')}else hint(a.msg+'  (+1 🎀)');upd();
+a.g.position.y=.3;setTimeout(()=>a.g.position.y=0,200)}}
+addEventListener('resize',()=>{R.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()});
+let t=0;function loop(){requestAnimationFrame(loop);t+=.016;if(auto)ang+=.002;cam();
+star.rotation.y=t*2;bulbs.forEach((b,i)=>b.scale.setScalar(1+.35*Math.sin(t*3+i)));
+acts.forEach((a,i)=>{if(!a.done){a.sp.position.y=3+Math.sin(t*3+i)*.25;a.sp.scale.setScalar(1+.2*Math.sin(t*5+i))}});
+const p=sg.attributes.position;for(let i=0;i<N;i++){let y=p.getY(i)-.03;if(y<0)y=15;p.setY(i,y);p.setX(i,p.getX(i)+Math.sin(t+i)*.004)}p.needsUpdate=true;
+R.render(S,C)}
+cam();loop();upd();
+// ---- modals
+const card=$('card'),modal=$('modal');
+function show(h){card.innerHTML=h;modal.style.display='flex'}
+function close(){modal.style.display='none'}
+window.close_=close;
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function reveal(i,extra){const [r,e,n,m]=ITEMS[i];return `<div class="tag" style="background:${RAR[r].col}">${RAR[r].n}</div><div class="big">${e}</div><h2>${n}</h2><p>${m}</p>${extra||''}`}
+$('bOpen').onclick=()=>{
+if(ribbons<1){show(`<h2>Need a ribbon 🎀</h2><p>Do kind things around the village to earn ribbons. Tap the glowing sparkles!</p><div class="row"><button onclick="close_()">Okay!</button></div>`);return}
+ribbons--;upd();show(`<div class="big" id="shk">🎁</div><p>Unwrapping...</p>`);
+let n=0;const iv=setInterval(()=>{n++;$('shk').style.transform=`rotate(${n%2?-14:14}deg) scale(${1+n*.06})`;
+if(n>8){clearInterval(iv);const i=roll(),isNew=!save.own[i];save.own[i]=(save.own[i]||0)+1;store();
+show(reveal(i,`<p>${isNew?'✨ New friend for your collection!':'You have '+save.own[i]+' of these now.'}</p><div class="row"><button onclick="close_()">Yay!</button></div>`))}},120)};
+$('bBook').onclick=()=>{
+const got=Object.keys(save.own).length;
+show(`<h2>📖 Collection ${got}/${ITEMS.length}</h2><div class="grid">${ITEMS.map((it,i)=>`<div class="cell ${save.own[i]?'':'no'}">${save.own[i]?it[1]:'❔'}<small>${save.own[i]?'x'+save.own[i]:''}</small></div>`).join('')}</div><p>Every present is a little hug.</p><div class="row"><button onclick="close_()">Close</button></div>`)};
+let sel=-1,paper=0;
+$('bWrap').onclick=()=>{
+const have=Object.keys(save.own);
+if(!have.length){show(`<h2>Nothing to wrap yet 💌</h2><p>Open a present first, then you can give it to someone you care about.</p><div class="row"><button onclick="close_()">Okay</button></div>`);return}
+sel=+have[0];paper=0;drawWrap()};
+function drawWrap(){const have=Object.keys(save.own);
+show(`<h2>💌 Wrap a gift</h2><p>Pick what to give:</p><div class="grid">${have.map(i=>`<div class="cell ${+i==sel?'sel':''}" onclick="pick(${i})">${ITEMS[i][1]}</div>`).join('')}</div>
+<p>Paper:</p><div class="row">${PAPERS.map((c,i)=>`<button class="sw ${i==paper?'on':''}" style="background:${c}" onclick="pap(${i})"></button>`).join('')}</div>
+<input id="to" maxlength="24" placeholder="For (their name)"><input id="from" maxlength="24" placeholder="From (your name)"><textarea id="note" rows="3" maxlength="140" placeholder="Write something kind..."></textarea>
+<div class="row"><button onclick="make()">Wrap it! 🎀</button><button class="dim" onclick="close_()">Cancel</button></div>`)}
+window.pick=i=>{keep();sel=i;drawWrap();rest()};window.pap=i=>{keep();paper=i;drawWrap();rest()};
+let tmp={};function keep(){tmp={to:$('to').value,from:$('from').value,note:$('note').value}}
+function rest(){$('to').value=tmp.to||'';$('from').value=tmp.from||'';$('note').value=tmp.note||''}
+window.make=()=>{const d={t:$('to').value||'Friend',f:$('from').value||'Someone who cares',n:$('note').value||'Thinking of you!',i:ITEMS[sel][2],p:paper};
+const code='WW-'+btoa(unescape(encodeURIComponent(JSON.stringify(d))));
+show(`<div class="big">🎁</div><h2>Your gift is wrapped!</h2><p>Send this code to ${esc(d.t)}. They tap "I Got a Code" and paste it in.</p><textarea id="cd" rows="4" readonly>${code}</textarea><div class="row"><button onclick="cp()">Copy code</button><button class="dim" onclick="close_()">Done</button></div><p id="cpm"></p>`)};
+window.cp=()=>{const el=$('cd');el.select();try{navigator.clipboard.writeText(el.value).then(()=>$('cpm').textContent='Copied! 💛').catch(()=>$('cpm').textContent='Long-press the code to copy it.')}catch(e){$('cpm').textContent='Long-press the code to copy it.'}};
+$('bRecv').onclick=()=>show(`<h2>📬 Someone sent you a gift?</h2><p>Paste the code here:</p><textarea id="in" rows="4" placeholder="WW-..."></textarea><div class="row"><button onclick="openCode()">Open it!</button><button class="dim" onclick="close_()">Cancel</button></div><p id="er"></p>`);
+window.openCode=()=>{let d;try{d=JSON.parse(decodeURIComponent(escape(atob($('in').value.trim().replace(/^WW-/,'')))))}catch(e){$('er').textContent='Hmm, that code did not work. Try pasting it again.';return}
+const col=PAPERS[d.p]||PAPERS[0];
+show(`<h2>A gift for ${esc(d.t)}!</h2><div class="big" id="gift" style="filter:drop-shadow(0 0 0 ${col})">🎁</div><p>Tap to unwrap</p><div class="row"><button onclick="unw()">Unwrap ✨</button></div>`);
+window.unw=()=>{const g=$('gift');g.textContent='✨';setTimeout(()=>{const it=ITEMS.find(x=>x[2]==d.i)||ITEMS[0];
+card.innerHTML=`<div class="big">${it[1]}</div><h2>${esc(it[2])}</h2><p>${esc(it[3])}</p><p style="background:#fff;border-radius:14px;padding:12px;border:3px dashed ${col}">“${esc(d.n)}”<br><b>— ${esc(d.f)}</b></p><div class="row"><button onclick="close_()">Aww, thank you 💛</button></div>`;
+ribbons++;upd()},700)}};
+ribbons=1;upd();
+</script></body></html>
