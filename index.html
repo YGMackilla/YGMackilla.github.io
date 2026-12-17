@@ -71,6 +71,28 @@ h2::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg
 .newblock + .newblock { margin-top: 36px; }
 .newrow { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; margin-top: 14px; }
 .newrow small { color: var(--soft); }
+.gamesdrawer { border-radius: 16px; border: 1px solid var(--line); background: var(--panel); overflow: hidden; }
+.gamesdrawer summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 16px; padding: 14px 16px; }
+.gamesdrawer summary::-webkit-details-marker { display: none; }
+.gd-fan { display: flex; flex: 0 0 auto; }
+.gd-fan img { width: 34px; height: 60px; object-fit: cover; border-radius: 8px; border: 2px solid var(--bg); box-shadow: 0 4px 12px rgba(0,0,0,.4); }
+.gd-fan img + img { margin-left: -16px; }
+@media (max-width: 420px) { .gd-fan img:nth-child(n+4) { display: none; } .gamesdrawer summary { gap: 12px; } }
+.gd-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.gd-text strong { font: 700 1.05rem/1.2 var(--display); }
+.gd-text span { color: var(--soft); font-size: .85rem; }
+.gd-arrow { margin-left: auto; font: 700 .75rem var(--display); padding: 6px 12px; border-radius: 999px; background: var(--holo); color: #07101a; white-space: nowrap; }
+.gamesdrawer[open] .gd-arrow::after { content: " \25B4"; }
+.gamesdrawer:not([open]) .gd-arrow::after { content: " \25BE"; }
+.gamegrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px; padding: 4px 16px 18px; }
+.gamecard { display: flex; flex-direction: column; gap: 6px; }
+.gamecard .gc-cover { position: relative; display: block; aspect-ratio: 9 / 16; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: #1a0d33; }
+.gamecard .gc-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.gamecard .gc-cover .reel-tag { left: 6px; bottom: 6px; }
+.gamecard .gc-cover.soon img { filter: saturate(.8) brightness(.8); }
+.gamecard b { font: 700 .85rem/1.2 var(--display); }
+.gamecard small { color: var(--soft); font-size: .75rem; }
+.gamecard small a { color: var(--accent); }
 .badge { font: 700 .65rem var(--display); letter-spacing: .1em; padding: 3px 8px; border-radius: 999px; background: var(--holo); color: #07101a; margin-left: 8px; }
 
 /* holo edge: iridescent border that shifts on hover */
@@ -191,46 +213,23 @@ footer { text-align: center; color: var(--soft); font-size: .82rem; }
         <a class="widereel tall" href="https://horizon.meta.com/world/1435337049668627/" target="_blank" rel="noopener" aria-label="Play Kindred Realms Quest on Meta Horizon"><video src="media/kindred-reel-loop.mp4" poster="img/kindred-reel-poster.webp" muted autoplay loop playsinline preload="metadata" aria-hidden="true"></video><span class="reel-tag">&#9654; play now</span></a>
         <div class="newrow">
           <a class="btn" href="https://horizon.meta.com/world/1435337049668627/" target="_blank" rel="noopener">Play Kindred Realms Quest on Meta Horizon</a>
-          <small>tiny anime RPG &middot; your best friend is a dragon &middot; cozy turn-based fights &middot; free on mobile &middot; <a href="media/kindred-reel-video.mp4" target="_blank" rel="noopener">watch with sound</a></small>
+          <small>tiny anime RPG &middot; your best friend is a dragon &middot; cozy turn-based fights &middot; free on mobile &middot; <a href="media/games/kindred-reel.mp4" target="_blank" rel="noopener">watch with sound</a></small>
         </div>
       </div>
       <div class="newblock">
-        <h3 class="newname">Pulse Doodle</h3>
-        <a class="widereel feed" href="https://horizon.meta.com/world/1429338146935184/" target="_blank" rel="noopener" aria-label="Play Pulse Doodle on Meta Horizon"><video src="media/pulse-doodle-loop.mp4" poster="img/pulse-doodle-poster.webp" muted autoplay loop playsinline preload="metadata" aria-hidden="true"></video><span class="reel-tag">&#9654; play now</span></a>
-        <div class="newrow">
-          <a class="btn" href="https://horizon.meta.com/world/1429338146935184/" target="_blank" rel="noopener">Play Pulse Doodle on Meta Horizon</a>
-          <small>draw a neon path &middot; dodge the mines &middot; reach the flag &middot; <a href="media/pulse-doodle-video.mp4" target="_blank" rel="noopener">watch with sound</a></small>
-        </div>
-      </div>
-      <div class="newblock">
-        <h3 class="newname">CATNES</h3>
-        <a class="widereel tall" href="https://horizon.meta.com/world/1429311223604543/" target="_blank" rel="noopener" aria-label="Play CATNES on Meta Horizon"><video src="media/catnes-reel-loop.mp4" poster="img/catnes-reel-poster.webp" muted autoplay loop playsinline preload="metadata" aria-hidden="true"></video><span class="reel-tag">&#9654; play now</span></a>
-        <div class="newrow">
-          <a class="btn" href="https://horizon.meta.com/world/1429311223604543/" target="_blank" rel="noopener">Play CATNES on Meta Horizon</a>
-          <small>cozy retro cat console &middot; 10+ cat arcade games &middot; on Meta Horizon</small>
-        </div>
-      </div>
-      <div class="newblock">
-        <h3 class="newname">YG Cat Pac</h3>
-        <a class="widereel" href="media/catpac-video.mp4" target="_blank" rel="noopener" aria-label="Watch the Cat Pac video with sound"><video src="media/catpac-video-loop.mp4" poster="img/catpac-video-poster.webp" muted autoplay loop playsinline preload="metadata" aria-hidden="true"></video><span class="reel-tag">&#9654; watch with sound</span></a>
-        <div class="scroller" tabindex="0" aria-label="YG Cat Pac preview slides">
-          <a href="img/catpac-1.webp" target="_blank" rel="noopener"><img src="img/catpac-1.webp" alt="YG Cat Pac: a playable Y2K cat handheld with a sword and shield for VRChat avatars, $12" width="720" height="900"></a>
-          <a href="img/catpac-2.webp" target="_blank" rel="noopener"><img src="img/catpac-2.webp" alt="Y2K handheld with a see-through bubblegum shell and cat ears" width="720" height="900" loading="lazy"></a>
-          <a href="img/catpac-3.webp" target="_blank" rel="noopener"><img src="img/catpac-3.webp" alt="Play it on your avatar from the menu stick, or poke the D-pad" width="720" height="900" loading="lazy"></a>
-          <a href="img/catpac-4.webp" target="_blank" rel="noopener"><img src="img/catpac-4.webp" alt="Glossy details: hex buttons, neon title, tiny cat charms" width="720" height="900" loading="lazy"></a>
-          <a href="img/catpac-5.webp" target="_blank" rel="noopener"><img src="img/catpac-5.webp" alt="Play together: up to 3 players join a lobby as P1, P2 or P3" width="720" height="900" loading="lazy"></a>
-          <a href="img/catpac-6.webp" target="_blank" rel="noopener"><img src="img/catpac-6.webp" alt="Your cat, your color: yellow, pink or aqua with a player badge" width="720" height="900" loading="lazy"></a>
-          <a href="img/catpac-7.webp" target="_blank" rel="noopener"><img src="img/catpac-7.webp" alt="Sword mode: the toy grows a glass blade" width="720" height="900" loading="lazy"></a>
-          <a href="img/catpac-8.webp" target="_blank" rel="noopener"><img src="img/catpac-8.webp" alt="Sword clash (beta): cross blades with a friend who has Cat Pac" width="720" height="900" loading="lazy"></a>
-          <a href="img/catpac-9.webp" target="_blank" rel="noopener"><img src="img/catpac-9.webp" alt="Matching neon shield strapped to your arm" width="720" height="900" loading="lazy"></a>
-          <a href="img/catpac-10.webp" target="_blank" rel="noopener"><img src="img/catpac-10.webp" alt="Pop-up shield with its own spawn animation" width="720" height="900" loading="lazy"></a>
-          <a href="img/catpac-11.webp" target="_blank" rel="noopener"><img src="img/catpac-11.webp" alt="What you get: the game, 3-player mode, sword and shield, one-click install with VRCFury" width="720" height="900" loading="lazy"></a>
-        </div>
-        <div class="newrow">
-          <!-- Cat Pac is off sale for now (2026-11-22). Revert this commit to bring back the Jinxxy links. -->
-          <span class="btn ghost" aria-disabled="true" style="cursor:default">Cat Pac: back soon</span>
-          <small>temporarily off sale &middot; playable handheld game &middot; 3-player mode &middot; sword + shield</small>
-        </div>
+        <details class="gamesdrawer">
+          <summary><span class="gd-fan" aria-hidden="true"><img src="img/games/kindred-cover.webp" alt="" width="44" height="78"><img src="img/games/yuletide-cover.webp" alt="" width="44" height="78"><img src="img/games/frostmere-cover.webp" alt="" width="44" height="78"><img src="img/games/bloom-cover.webp" alt="" width="44" height="78"><img src="img/games/hexcat-cover.webp" alt="" width="44" height="78"></span><span class="gd-text"><strong>My Meta Mobile Games</strong><span>8 games &middot; free on mobile</span></span><span class="gd-arrow">See all</span></summary>
+          <div class="gamegrid">
+          <div class="gamecard"><a class="gc-cover" href="https://horizon.meta.com/world/1435337049668627/" target="_blank" rel="noopener" aria-label="Play Kindred Realms Quest on Meta Horizon"><img src="img/games/kindred-cover.webp" alt="Kindred Realms Quest cover art" width="360" height="640" loading="lazy"><span class="reel-tag">&#9654; play</span></a><b>Kindred Realms Quest</b><small>anime RPG with a dragon best friend &middot; <a href="media/games/kindred-reel.mp4" target="_blank" rel="noopener">watch reel</a></small></div>
+          <div class="gamecard"><a class="gc-cover" href="https://horizon.meta.com/world/1462677636934568/" target="_blank" rel="noopener" aria-label="Play Yuletide Duelist on Meta Horizon"><img src="img/games/yuletide-cover.webp" alt="Yuletide Duelist cover art" width="360" height="640" loading="lazy"><span class="reel-tag">&#9654; play</span></a><b>Yuletide Duelist</b><small>winter sword duels &middot; trace runes &middot; <a href="media/games/yuletide-reel.mp4" target="_blank" rel="noopener">watch reel</a></small></div>
+          <div class="gamecard"><a class="gc-cover" href="https://horizon.meta.com/world/1462656873603311/" target="_blank" rel="noopener" aria-label="Play The Last Lantern of Frostmere on Meta Horizon"><img src="img/games/frostmere-cover.webp" alt="The Last Lantern of Frostmere cover art" width="360" height="640" loading="lazy"><span class="reel-tag">&#9654; play</span></a><b>The Last Lantern of Frostmere</b><small>a fox, a lantern, a frozen kingdom &middot; <a href="media/games/frostmere-reel.mp4" target="_blank" rel="noopener">watch reel</a></small></div>
+          <div class="gamecard"><a class="gc-cover" href="https://horizon.meta.com/world/1467241849811480/" target="_blank" rel="noopener" aria-label="Play Bloom: Rhythm of the Wild on Meta Horizon"><img src="img/games/bloom-cover.webp" alt="Bloom: Rhythm of the Wild cover art" width="360" height="640" loading="lazy"><span class="reel-tag">&#9654; play</span></a><b>Bloom: Rhythm of the Wild</b><small>tap to the beat, grow a garden &middot; <a href="media/games/bloom-reel.mp4" target="_blank" rel="noopener">watch reel</a></small></div>
+          <div class="gamecard"><a class="gc-cover" href="https://horizon.meta.com/world/1428001903735475/" target="_blank" rel="noopener" aria-label="Play Hexcat Hollow on Meta Horizon"><img src="img/games/hexcat-cover.webp" alt="Hexcat Hollow cover art" width="360" height="640" loading="lazy"><span class="reel-tag">&#9654; play</span></a><b>Hexcat Hollow</b><small>cozy cat tower defense &middot; <a href="media/games/hexcat-reel.mp4" target="_blank" rel="noopener">watch reel</a></small></div>
+          <div class="gamecard"><a class="gc-cover" href="https://horizon.meta.com/world/1429338146935184/" target="_blank" rel="noopener" aria-label="Play Pulse Doodle on Meta Horizon"><img src="img/games/pulse-doodle-cover.webp" alt="Pulse Doodle cover art" width="360" height="640" loading="lazy"><span class="reel-tag">&#9654; play</span></a><b>Pulse Doodle</b><small>draw a neon path, dodge the mines &middot; <a href="media/games/pulse-doodle-reel.mp4" target="_blank" rel="noopener">watch reel</a></small></div>
+          <div class="gamecard"><a class="gc-cover" href="https://horizon.meta.com/world/1429311223604543/" target="_blank" rel="noopener" aria-label="Play CATNES on Meta Horizon"><img src="img/games/catnes-cover.webp" alt="CATNES cover art" width="360" height="640" loading="lazy"><span class="reel-tag">&#9654; play</span></a><b>CATNES</b><small>retro cat console, 10+ arcade games &middot; <a href="media/games/catnes-reel.mp4" target="_blank" rel="noopener">watch reel</a></small></div>
+          <div class="gamecard"><span class="gc-cover soon"><img src="img/games/sleigh-cover.webp" alt="Sleigh Mayhem cover art" width="360" height="640" loading="lazy"><span class="reel-tag">coming soon</span></span><b>Sleigh Mayhem</b><small>holiday party chaos &middot; <a href="media/games/sleigh-reel.mp4" target="_blank" rel="noopener">watch reel</a></small></div>
+          </div>
+        </details>
       </div>
       <div class="newblock">
         <h3 class="newname">YG Strawberry Boba Launcher</h3>
