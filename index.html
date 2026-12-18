@@ -84,6 +84,11 @@ h2::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg
 .gd-arrow { margin-left: auto; font: 700 .75rem var(--display); padding: 6px 12px; border-radius: 999px; background: var(--holo); color: #07101a; white-space: nowrap; }
 .gamesdrawer[open] .gd-arrow::after { content: " \25B4"; }
 .gamesdrawer:not([open]) .gd-arrow::after { content: " \25BE"; }
+.gamesdrawer summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 16px; }
+.linksdrawer { overflow: visible; }
+.ld-fan img { width: 34px; height: 34px; border-radius: 10px; object-fit: cover; background: #0b1020; }
+.ld-fan img + img { margin-left: -10px; }
+.linksdrawer .links { padding: 4px 16px 18px; }
 .gamegrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px; padding: 4px 16px 18px; }
 .gamecard { display: flex; flex-direction: column; gap: 6px; }
 .gamecard .gc-cover { position: relative; display: block; aspect-ratio: 9 / 16; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: #1a0d33; }
@@ -272,7 +277,10 @@ footer { text-align: center; color: var(--soft); font-size: .82rem; }
 
     <section aria-labelledby="find">
       <h2 id="find">Links</h2>
-      <div class="links" id="links"></div>
+      <details class="gamesdrawer linksdrawer" id="linksdrawer">
+        <summary><span class="gd-fan ld-fan" aria-hidden="true"><img src="img/ec-logo.webp" alt="" width="34" height="34"><img src="img/ygfab-logo.webp" alt="" width="34" height="34"><img src="img/favicon.png" alt="" width="34" height="34"></span><span class="gd-text"><strong>My Links</strong><span id="linkscount">Tickets, Instagram, Twitch, GitHub &amp; Discord</span></span><span class="gd-arrow">Open</span></summary>
+        <div class="links" id="links"></div>
+      </details>
     </section>
 
     <section aria-labelledby="hack">
@@ -378,6 +386,12 @@ document.getElementById("links").innerHTML = LINKS.filter(function(l){ return l.
   var ic = l.logo ? '<img src="' + esc(l.logo) + '" alt="" width="34" height="34">' : esc(l.label.charAt(0));
   return '<a class="link holo' + (l.primary ? ' primary' : '') + '" href="' + esc(l.url) + '" target="_blank" rel="noopener"><span class="ic">' + ic + '</span><span class="t"><b>' + esc(l.label) + '</b><small>' + esc(l.sub) + '</small></span>' + AR + '</a>';
 }).join("");
+(function(){
+  var n = LINKS.filter(function(l){ return l.url; }).length, c = document.getElementById("linkscount");
+  if (c) c.textContent = n + " links \u00b7 tickets, Instagram, Twitch, GitHub & Discord";
+  /* open the drop-down when someone lands on #find or #links */
+  if (/^#(find|links)$/.test(location.hash)) document.getElementById("linksdrawer").open = true;
+})();
 
 /* foil + tilt: cards lean toward the pointer (or phone tilt) and the rainbow sheen follows */
 (function(){
