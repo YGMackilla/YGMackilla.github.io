@@ -358,11 +358,12 @@ var LINKS = [
   { primary: true, logo: "img/ec-logo.webp", label: "bbno$ VRChat NYE: free ticket", sub: "Dec 31, 11:40 PM ET · come hang with Electric Crew", url: "https://www.discovervr.chat/nye/unZTNX70", color: "blue" },
   { primary: true, logo: "img/ygfab-logo.webp", label: "Instagram", sub: "@YGFabrications", url: "https://instagram.com/ygfabrications", color: "green" },
   { primary: true, label: "Instagram", sub: "@YGMackillaVR", url: "https://instagram.com/ygmackillavr", color: "cyan" },
+  { logo: "img/ec-logo.webp", label: "Electric Crew website", sub: "Events, DJ booking & community", url: "https://ygmackilla.github.io/electric-crew-website/", color: "blue" },
   { logo: "img/ec-logo.webp", label: "Instagram", sub: "@ElectricCrewLGBTQ", url: "https://instagram.com/electriccrewlgbtq", color: "lime" },
   { label: "Scout House: Community Build Portal", sub: "Games Hub", url: "https://many-walkthroughs-680001.framer.app/", color: "lime" },
   { label: "Twitch", sub: "YGMackillaVR", url: "https://www.twitch.tv/ygmackillavr", color: "blue" },
   { label: "GitHub", sub: "YGMackilla", url: "https://github.com/YGMackilla", color: "cyan" },
-  { label: "Electric Crew", sub: "Discord", url: "https://discord.gg/uubT9dKxT", color: "green" }
+  { label: "Electric Crew", sub: "Discord", url: "https://discord.gg/WugR4FCBU", color: "green" }
 ];
 var ICONS = {};
 document.getElementById("cta").href = STORE_URL;
@@ -388,7 +389,7 @@ document.getElementById("links").innerHTML = LINKS.filter(function(l){ return l.
 }).join("");
 (function(){
   var n = LINKS.filter(function(l){ return l.url; }).length, c = document.getElementById("linkscount");
-  if (c) c.textContent = n + " links \u00b7 tickets, Instagram, Twitch, GitHub & Discord";
+  if (c) c.textContent = n + " links \u00b7 tickets, websites, Instagram, Twitch, GitHub & Discord";
   /* open the drop-down when someone lands on #find or #links */
   if (/^#(find|links)$/.test(location.hash)) document.getElementById("linksdrawer").open = true;
 })();
