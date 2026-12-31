@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://ygmackilla.github.io/img/preview.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&family=Archivo:wdth,wght@125,900&family=Instrument+Serif:ital@1&family=Martian+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
 :root {
   --bg: #070a14; --panel: rgba(255,255,255,.045); --line: rgba(255,255,255,.10);
@@ -177,40 +177,6 @@ footer { text-align: center; color: var(--soft); font-size: .82rem; }
 .foil::after { opacity: .12; background-size: 220% 220%; }
 .foil:not(.live)::after { background: linear-gradient(115deg, transparent 25%, #ff7ad9 38%, #ffe27a 46%, #7affc8 54%, #7ab8ff 62%, transparent 75%); background-size: 260% 260%; animation: foilmove 6s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .prism { animation: none; transform: rotateY(-20deg); } .face::after { animation: none; } }
-/* YG WORLD: the whole card is one button. Ink, bone, acid and dot waves from the zine; wired glass cards and blurred colour as a nod to FLORA. */
-.ygw { --acid: #b6ff00; --acid-d: #5b8a00; --bone: #e9e6db; --cut: 22px; display: block; text-decoration: none; color: var(--bone); border-radius: var(--cut); filter: drop-shadow(0 18px 34px rgba(0,0,0,.5)); transition: transform .2s ease; }
-.ygw-in { --oct: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 calc(100% - var(--cut)), 0 var(--cut)); display: block; padding: 2px; background: var(--bone); clip-path: var(--oct); transition: background .2s ease; }
-.ygw-bg { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; padding: clamp(20px, 4.6vw, 32px); overflow: hidden; clip-path: var(--oct); background: #060913; container-type: inline-size; }
-.ygw-bg::before { content: ""; position: absolute; inset: -4% -12%; background: url(img/ygworld/blur.webp) center / cover; opacity: .62; transition: transform .9s ease; }
-.ygw-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,9,19,.86), rgba(6,9,19,.25) 34%, rgba(6,9,19,.4) 54%, rgba(6,9,19,.93) 70%, rgba(6,9,19,.97)), radial-gradient(circle, rgba(233,230,219,.24) 1px, transparent 1.4px) 0 0 / 14px 14px; }
-.ygw-bg > * { position: relative; z-index: 1; }
-.ygw-top { display: flex; align-items: center; }
-.ygw-chip { flex: none; padding: 7px 12px; font: 900 .72rem/1 "Archivo", var(--display); font-stretch: 125%; color: #0b0c0e; background: var(--bone); clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px), 0 6px); }
-.ygw-wave { flex: 1; min-width: 0; height: 40px; background: url(img/ygworld/wave.svg) left center / auto 40px repeat-x; }
-.ygw h3 { margin: -6px 0 0; font: 900 15cqw/.86 "Archivo", var(--display); font-stretch: 125%; letter-spacing: -.045em; white-space: nowrap; color: #f3ffd6; text-shadow: .01em .012em 0 var(--acid-d), .02em .024em 0 var(--acid-d), .03em .036em 0 var(--acid-d), .04em .048em 0 var(--acid-d), .05em .07em 0 #060913; }
-.ygw-lead { margin: 0; font: 400 clamp(1.3rem, 7.4cqw, 2.3rem)/1.12 "Instrument Serif", Georgia, serif; font-style: italic; color: #fff; }
-.ygw-nodes { display: grid; grid-template-columns: 1fr clamp(26px, 9cqw, 60px) 1.85fr; align-items: center; }
-.ygw-node { position: relative; display: block; padding: 6px; border-radius: 18px; background: rgba(20,24,34,.62); border: 1px solid rgba(255,255,255,.2); box-shadow: 0 14px 30px rgba(0,0,0,.4); }
-.ygw-node img, .ygw-node video { display: block; width: 100%; height: auto; border-radius: 12px; object-fit: cover; background: #0b0c0e; }
-.ygw-node img { aspect-ratio: 4 / 5; }
-.ygw-node video { aspect-ratio: 1; }
-.ygw-node span { display: block; padding: 8px 4px 3px; font: 400 .68rem/1.2 "Martian Mono", ui-monospace, monospace; }
-.ygw-node::after { content: ""; position: absolute; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; background: var(--acid); border: 2px solid #060913; }
-.ygw-node.out::after { right: -7px; }
-.ygw-node.in::after { left: -7px; }
-.ygw-wire { display: block; width: 100%; height: 14px; overflow: visible; }
-.ygw-wire line { stroke: var(--acid); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 0 8; animation: ygwire .9s linear infinite; }
-@keyframes ygwire { to { stroke-dashoffset: -8; } }
-.ygw p.ygw-say { margin: 0; max-width: 54ch; color: #d6d9e2; }
-.ygw-go { display: flex; align-items: center; justify-content: center; gap: .5em; min-height: 76px; margin-bottom: 8px; padding: 0 18px; border-radius: 999px; font: 900 clamp(.9rem, 5.4cqw, 1.8rem)/1 "Archivo", var(--display); font-stretch: 125%; letter-spacing: -.02em; white-space: nowrap; color: #142100; background: linear-gradient(180deg, #eaffa8, var(--acid) 62%); box-shadow: 0 8px 0 var(--acid-d), 0 18px 28px rgba(0,0,0,.45), inset 0 2px 0 rgba(255,255,255,.75); transition: transform .1s ease, box-shadow .1s ease; }
-.ygw-go svg { width: .95em; height: .95em; flex: none; fill: currentColor; }
-.ygw small { font: 400 .68rem/1.7 "Martian Mono", ui-monospace, monospace; color: #b4bbcb; }
-.ygw:hover { transform: translateY(-3px); }
-.ygw:hover .ygw-in, .ygw:focus-visible .ygw-in { background: var(--acid); }
-.ygw:hover .ygw-bg::before { transform: translateX(4%); }
-.ygw:active .ygw-go { transform: translateY(6px); box-shadow: 0 2px 0 var(--acid-d), 0 6px 12px rgba(0,0,0,.4), inset 0 2px 0 rgba(255,255,255,.5); }
-.ygw:focus-visible { outline: 3px solid var(--acid); outline-offset: 5px; }
-@media (prefers-reduced-motion: reduce) { .ygw:hover, .ygw:hover .ygw-bg::before { transform: none; } }
 </style>
 </head>
 <body>
@@ -250,21 +216,12 @@ footer { text-align: center; color: var(--soft); font-size: .82rem; }
     <section aria-labelledby="new">
       <h2 id="new">New <span class="badge">NEW</span></h2>
       <div class="newblock" id="ygworld">
-        <a class="ygw" href="https://ygmackilla.github.io/ygworld/" target="_blank" rel="noopener" aria-label="Step into YG WORLD, Issue 01" aria-describedby="ygw-say ygw-by">
-          <span class="ygw-in"><span class="ygw-bg">
-            <span class="ygw-top" aria-hidden="true"><span class="ygw-chip">ISSUE 01</span><span class="ygw-wave"></span></span>
-            <h3>YG WORLD</h3>
-            <p class="ygw-lead">A print zine you can step inside.</p>
-            <span class="ygw-nodes">
-              <span class="ygw-node out"><img src="img/ygworld/paper.webp" alt="" width="480" height="600"><span>Paper</span></span>
-              <svg class="ygw-wire" aria-hidden="true"><line x1="6" y1="7" x2="100%" y2="7"/></svg>
-              <span class="ygw-node in"><video id="ygwvid" src="media/ygworld-rise-loop.mp4" poster="img/ygworld/rise-poster.webp" width="640" height="640" muted loop playsinline preload="none" aria-hidden="true"></video><span>World</span></span>
-            </span>
-            <p class="ygw-say" id="ygw-say">Fold one sheet into 8 pages, scan page 8 with your phone, and a playable island of all 8 of my worlds rises out of the paper. Page 09 is blank. Draw on it, and your drawing becomes ground you can run across.</p>
-            <span class="ygw-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 6 3.5z"/></svg>Step into YG WORLD</span>
-            <small id="ygw-by">My FLORA Ivy New Medium Challenge entry. Created with FLORA &times; Ivy, Figma and Claude. Free: print it or play from the screen.</small>
-          </span></span>
-        </a>
+        <h3 class="newname">YG WORLD — Issue 01</h3>
+        <p style="max-width:560px;margin:0 0 14px">A print zine you can step inside. Fold one sheet into 8 pages, scan page 8 with your phone, and a playable island of all 8 of my worlds rises out of the paper. Page 09 is blank — draw on it, and your drawing becomes ground you can run across.</p>
+        <div class="newrow">
+          <a class="btn" href="https://ygmackilla.github.io/ygworld/" target="_blank" rel="noopener">Step into YG WORLD</a>
+          <small>my FLORA Ivy New Medium Challenge entry &middot; Created with FLORA &times; Ivy &middot; Figma &middot; Claude &middot; free &middot; print it or play from the screen &middot; <a href="https://ygmackilla.github.io/ygworld/zine/" target="_blank" rel="noopener">flip through the zine</a></small>
+        </div>
       </div>
       <div class="newblock" id="windkin">
         <h3 class="newname">Windkin</h3>
@@ -473,13 +430,6 @@ document.getElementById("links").innerHTML = LINKS.filter(function(l){ return l.
   if (c) c.textContent = n + " links \u00b7 tickets, websites, Instagram, Twitch, GitHub & Discord";
   /* open the drop-down when someone lands on #find or #links */
   if (/^#(find|links)$/.test(location.hash)) document.getElementById("linksdrawer").open = true;
-})();
-
-/* YG WORLD clip: plays only while it is on screen, stays a still picture if motion is turned off */
-(function(){
-  var v = document.getElementById("ygwvid");
-  if (!v || !window.IntersectionObserver || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  new IntersectionObserver(function(es){ if (es[es.length - 1].isIntersecting) { var p = v.play(); if (p) p.catch(function(){}); } else v.pause(); }, { threshold: .2 }).observe(v);
 })();
 
 /* foil + tilt: cards lean toward the pointer (or phone tilt) and the rainbow sheen follows */
